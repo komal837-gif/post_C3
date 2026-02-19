@@ -1,0 +1,14 @@
+<mat-card class="h-100">
+    <mat-card-title class="title">
+        {{postObj.title}}
+    </mat-card-title>
+    <mat-divider inset></mat-divider>
+    <mat-card-content class="content p-4 " inset>
+        {{postObj.content}}
+    </mat-card-content>
+    <mat-divider inset></mat-divider>
+    <mat-card-actions align="end">
+        <button (click)="onEdit(postObj)" mat-raised-button color="primary">Edit</button>
+        <button (click)="onRemove(postObj)" mat-raised-button color="warn">Delete</button>
+    </mat-card-actions>
+</mat-card>

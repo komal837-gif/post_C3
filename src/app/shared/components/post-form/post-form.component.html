@@ -1,0 +1,30 @@
+<div class="card my-4">
+    <div class="card-body">
+        <h2 class="p-0 bg-light text-center">{{isInEditMode ? 'Update Post' : 'Add Post'}}</h2>
+     <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="title">Title<sup>*</sup></label>
+            <input type="text" class="form-control" formControlName="title">
+
+            <strong class="text-danger" *ngIf="controls['title'].touched && controls['title'].hasError('required')" >title is required field!!!</strong>
+        </div>
+            <div class="form-group">
+            <label for="content">Content<sup>*</sup></label>
+            <textarea type="text" class="form-control" formControlName="content"></textarea>
+
+            <strong class="text-danger" *ngIf="controls['content'].touched && controls['content'].hasError('required')" >content is required fiels!!</strong>
+        </div>
+        <div class="form-group">
+            <label for="userId">UserId<sup>*</sup></label>
+            <select type="text" class="form-control" formControlName="userId">
+                <option *ngFor="let val of optionalVal" [value]="val">
+                    {{val}}
+                </option>
+            </select>
+            <strong class="text-danger" *ngIf="controls['userId'].touched && controls['userId'].hasError('required')" >content is required fiels!!</strong>
+        </div>
+        <button *ngIf="!isInEditMode" class="btn btn-block" mat-raised-button color="primary">Add Post</button>
+        <button (click)="onUpdate()" type="button" *ngIf="isInEditMode" class="btn btn-block" mat-raised-button color="primary">Update Post</button>
+    </form>
+    </div>
+</div>
